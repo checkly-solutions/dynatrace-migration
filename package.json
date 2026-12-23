@@ -1,0 +1,41 @@
+{
+  "name": "dynatrace-migration",
+  "version": "0.1.0",
+  "description": "Export Dynatrace Synthetic monitors (HTTP, multi-step HTTP, Browser, Network Availability) and convert them to deploy-ready Checkly CLI TypeScript constructs.",
+  "type": "module",
+  "main": "src/01-initial-dynatrace-export.ts",
+  "scripts": {
+    "export": "node --import jiti/register src/01-initial-dynatrace-export.ts",
+    "convert:api": "node --import jiti/register src/02-convert-dynatrace-api-to-json.ts",
+    "filter": "node --import jiti/register src/03-filter-from-api-json.ts",
+    "generate:http": "node --import jiti/register src/04-generate-http-monitor-constructs.ts",
+    "generate:multistep": "node --import jiti/register src/04b-generate-multistep-http-constructs.ts",
+    "generate:browser": "node --import jiti/register src/04c-generate-browser-monitor-constructs.ts",
+    "generate:nam": "node --import jiti/register src/04d-generate-nam-monitor-constructs.ts",
+    "generate:alerts": "node --import jiti/register src/09-generate-alert-channels.ts",
+    "generate:report": "node --import jiti/register src/10-generate-migration-report.ts",
+    "migrate:api": "npm run convert:api && npm run generate:http && npm run generate:multistep && npm run generate:browser && npm run generate:nam",
+    "migrate:all": "npm run export && npm run filter && npm run migrate:api && npm run generate:alerts && npm run generate:report"
+  },
+  "keywords": [
+    "dynatrace",
+    "synthetic",
+    "monitoring",
+    "checkly",
+    "synthetics",
+    "migration"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "checkly": "^8.15.0",
+    "jiti": "^2.6.1",
+    "typescript": "^5.9.3"
+  }
+}
